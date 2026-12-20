@@ -17,7 +17,7 @@ CT.Engine.SpellPTInstalled = true
 local Engine, Utf8, Data, Spell = CT.Engine, CT.Utf8, CT.Data, ns.Spell
 local find, gsub, upper = string.find, string.gsub, string.upper
 
-local DEFAULTS = { enabled = true, siglas = true, verbose = false }
+local DEFAULTS = { enabled = true, siglas = true, revisao = true, verbose = false }
 
 local function DB()
   if type(ChatTranslatorSpellPTDB) ~= "table" then ChatTranslatorSpellPTDB = {} end
@@ -238,6 +238,10 @@ function Engine.Translate(text, fromLang, toLang)
     if fromLang == "pt" and toLang == "en" then return ptToEn(origTranslate, text, D) end
     if fromLang == "en" and toLang == "pt" then
       local o, s = origTranslate(mplus(text), fromLang, toLang)
+      if ns.Revisao and DB().revisao then
+        local r, used = ns.Revisao.Apply(o, D, Utf8)
+        if r ~= o then s.revisao, s.beforeRevisao, o = used, o, r end
+      end
       s.changed = o ~= text
       return o, s
     end
@@ -279,6 +283,15 @@ local function Slash(msg)
     db.siglas = not db.siglas
     ensurePack()
     Print("explicar siglas " .. onOff(db.siglas))
+  elseif cmd == "revisao" or cmd == "revisão" then
+    db.revisao = not db.revisao
+    Print("revisar o português traduzido do inglês " .. onOff(db.revisao))
+  elseif cmd == "en" then
+    if rest == "" then Print("use: /ctpt en <frase em inglês>") return end
+    if not Data.Ensure("pt") then Print("o pacote ChatTranslator_ptBR não está carregado.") return end
+    local out, st = Engine.Translate(rest, "en", "pt")
+    if st.beforeRevisao then Print("antes: " .. st.beforeRevisao .. " (" .. table.concat(st.revisao, ", ") .. ")") end
+    Print("português: " .. out)
   elseif cmd == "teste" or cmd == "test" then
     if rest == "" then Print("use: /ctpt teste <frase em português>") return end
     if not Data.Ensure("pt") then Print("o pacote ChatTranslator_ptBR não está carregado.") return end
@@ -287,10 +300,12 @@ local function Slash(msg)
     Print("corrigido: " .. tostring(st.corrected or rest))
     Print("inglês: " .. out)
   else
-    Print("corretor " .. onOff(db.enabled) .. ", explicar siglas " .. onOff(db.siglas))
+    Print("corretor " .. onOff(db.enabled) .. ", explicar siglas " .. onOff(db.siglas) .. ", revisão " .. onOff(db.revisao))
     Print("/ctpt on | off - liga/desliga o corretor")
     Print("/ctpt siglas - explicar siglas do jogo (HC -> HC (heroico))")
     Print("/ctpt teste <frase> - mostra a correção e a tradução")
+    Print("/ctpt revisao - revisar o português traduzido do inglês (no guilda -> na guilda)")
+    Print("/ctpt en <frase> - traduz do inglês e mostra a revisão")
   end
 end
 

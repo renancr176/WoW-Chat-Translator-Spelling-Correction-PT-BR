@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0
+
+**English**
+- New: grammar review of the Portuguese you read when another player writes in English (English → Portuguese). It uses the gender and plural tables of the Chat-Translator pt-BR pack:
+  - agreement: "no guilda" → "na guilda", "dois espada" → "duas espadas", "os mobs estão intenso" → "intensos", "meu amigo estão" → "meus amigos estão"
+  - word order: "esperando me" → "me esperando", "deveria não" → "não deveria"
+  - "entrar nosso grupo" → "entrar no nosso grupo", "vão convite você" → "vão convidar você", "o o tank" → "o tank"
+- Checked on 19,770 English sentences (278 translations improved) and on 7,879 correct Portuguese sentences (1 change).
+- Commands: `/ctpt revisao` turns the review on/off; `/ctpt en <sentence>` shows the translation and what was changed.
+
+**Português**
+- Novo: revisão gramatical do português que você lê quando outro jogador escreve em inglês (inglês → português). Usa as tabelas de gênero e plural do pacote pt-BR do Chat-Translator:
+  - concordância: "no guilda" → "na guilda", "dois espada" → "duas espadas", "os mobs estão intenso" → "intensos", "meu amigo estão" → "meus amigos estão"
+  - ordem das palavras: "esperando me" → "me esperando", "deveria não" → "não deveria"
+  - "entrar nosso grupo" → "entrar no nosso grupo", "vão convite você" → "vão convidar você", "o o tank" → "o tank"
+- Conferido em 19.770 frases em inglês (278 traduções melhoradas) e em 7.879 frases em português correto (1 mudança).
+- Comandos: `/ctpt revisao` liga/desliga a revisão; `/ctpt en <frase>` mostra a tradução e o que foi mudado.
+
 ## 0.2.1
 
 **English**

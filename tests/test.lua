@@ -123,6 +123,57 @@ check("HC run GS 500+", "en", "pt", { "heroico", "nível do equipamento" })
 check("teh boss is ez", "en", "pt", { "fácil" }, { "teh" })
 check("dont stand in fire", "en", "pt", { "fogo" }, { "estande" })
 
+-- revisão do português traduzido do inglês: resultado exato
+local function exact(text, want)
+  local out = Engine.Translate(text, "en", "pt")
+  local ok = out == want
+  if ok then pass = pass + 1 else fail = fail + 1 end
+  print(string.format("%s %-36s -> %s%s", ok and "ok  " or "FALHA", text, out, ok and "" or ("   (esperado: " .. want .. ")")))
+end
+print("\n== Inglês -> português: revisão gramatical ==")
+exact("she is the best healer in the guild", "ela é o melhor healer na guilda")
+exact("the the tank died again", "o tank morreu de novo")
+exact("do you want to join our group?", "quer entrar no nosso grupo?")
+exact("they will invite you later", "eles vão convidar você mais tarde")
+exact("he has two swords", "ele tem duas espadas")
+exact("the mobs are very strong", "os mobs estão muito intensos")
+exact("my friend are waiting for me", "meus amigos estão me esperando")
+exact("you should not stand in the fire", "você não deveria ficar no fogo")
+exact("the guild is good", "a guilda tá boa")
+exact("the quests are easy", "as quests estão fáceis")
+exact("my sword is broken", "minha espada tá quebrada")
+exact("our raid is ready", "nossa raide tá pronta")
+exact("she is very tired", "ela tá muito cansada")
+exact("they are very tired", "eles tão muito cansados")
+exact("the armor of the warrior is broken", "a armadura do guerreiro tá quebrada")
+exact("I want to join your guild", "Eu quero entrar na sua guilda")
+exact("I can't stand him", "Eu não posso aguentar ele")
+-- e o que já está certo fica igual
+exact("I need a healer for the dungeon", "Preciso de um healer para a masmorra")
+exact("I have three potions", "Eu tenho três poções")
+exact("the boss is dead", "o boss tá morto")
+exact("this is my new mount", "isso é minha nova montaria")
+exact("can you help me?", "pode me ajudar?")
+
+-- frases em português correto: a revisão não pode mexer
+local R, untouched = mine.Revisao, 0
+local goodPt = {
+  "minhas costas doem", "das férias eu volto", "nos ajuda aqui", "todos são bem-vindos", "pode não funcionar",
+  "a gente tá bom", "eles estão vindo", "tô indo nessa", "você é um salva-vidas", "minha mulher me chamando",
+  "tentando me convidar", "isso é tudo", "um elite apareceu", "a armadura do guerreiro está quebrada",
+}
+for _, s in ipairs(goodPt) do
+  local o = R.Apply(s, D, ChatTranslator.Utf8)
+  if o ~= s then print("mexeu  " .. s .. " -> " .. o) else untouched = untouched + 1 end
+end
+if untouched == #goodPt then pass = pass + 1 else fail = fail + 1 end
+print(untouched == #goodPt and ("ok   nenhuma das " .. #goodPt .. " frases corretas foi alterada") or "FALHA revisão mexeu em português correto")
+
+-- desligando só a revisão
+ChatTranslatorSpellPTDB.revisao = false
+exact("he has two swords", "ele tem dois espada")
+ChatTranslatorSpellPTDB.revisao = true
+
 -- desligando a explicação de siglas
 ChatTranslatorSpellPTDB.siglas = false
 check("HC run GS 500+", "en", "pt", { "HC", "GS" }, { "heroico" })

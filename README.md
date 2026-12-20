@@ -1,7 +1,7 @@
 # Chat-Translator - Corretor PT-BR
 
 Complemento **não oficial** para o addon [Chat-Translator](https://www.curseforge.com/wow/addons) (de Adam5288).
-Ele corrige a ortografia do português **antes** da tradução e explica as siglas do jogo para quem lê em português.
+Ele corrige a ortografia do português **antes** da tradução, revisa a gramática do português que chega traduzido do inglês e explica as siglas do jogo para quem lê em português.
 
 > Precisa do **Chat-Translator** e do pacote **Chat-Translator - Portuguese** instalados.
 
@@ -30,7 +30,7 @@ Como funciona:
 O corretor só mexe em palavras que o dicionário não reconheceu. Ele nunca troca nomes de jogadores, palavras em
 inglês ou siglas em maiúsculas. Na dúvida, deixa a palavra como foi digitada.
 Medido com 2.000 erros de digitação aleatórios, em 3 sementes: cerca de **91% corrigidos certo, 2–3% errado**.
-67 testes automáticos, 0,25 ms por linha.
+91 testes automáticos, 0,3 ms por linha.
 
 ### E o inglês sai com gramática
 
@@ -65,6 +65,25 @@ pronome antes do verbo ("te expulsar" → "kick you"), "sem/por + verbo" (withou
 | kick the caster | expulsar o caster | interrompe o caster |
 | HC run GS 500+ | HC run GS 500+ | HC (heroico) run GS (nível do equipamento) 500+ |
 
+### E o português que chega do inglês sai revisado
+
+O Chat-Translator traduz palavra por palavra, então o português que você lê muitas vezes sai com concordância
+errada. A revisão usa as tabelas de gênero e plural do próprio pacote pt-BR:
+
+| Inglês | Sem o complemento | Com o complemento |
+|---|---|---|
+| she is the best healer in the guild | ela é o melhor healer no guilda | ela é o melhor healer na guilda |
+| he has two swords | ele tem dois espada | ele tem duas espadas |
+| the mobs are very strong | os mobs estão muito intenso | os mobs estão muito intensos |
+| my friend are waiting for me | meu amigo estão esperando me | meus amigos estão me esperando |
+| you should not stand in the fire | você deveria não ficar no fogo | você não deveria ficar no fogo |
+| do you want to join our group? | quer entrar nosso grupo? | quer entrar no nosso grupo? |
+| they will invite you later | eles vão convite você mais tarde | eles vão convidar você mais tarde |
+| the tank died again | o o tank morreu de novo | o tank morreu de novo |
+
+Em 19.770 frases em inglês dos pacotes do Chat-Translator, a revisão mudou 278 traduções, todas conferidas. Em
+7.879 frases em português correto do pacote, mudou só 1 ("covil do asa negra" → "covil da asa negra").
+
 ## Comandos
 
 | Comando | O que faz |
@@ -73,6 +92,8 @@ pronome antes do verbo ("te expulsar" → "kick you"), "sem/por + verbo" (withou
 | `/ctpt on` / `/ctpt off` | liga / desliga o corretor (desligado, tudo volta a ser como no Chat-Translator) |
 | `/ctpt siglas` | liga / desliga a explicação das siglas |
 | `/ctpt teste <frase>` | mostra as correções e a tradução de uma frase |
+| `/ctpt revisao` | liga / desliga a revisão do português que chega traduzido do inglês |
+| `/ctpt en <frase em inglês>` | mostra a tradução para o português e o que a revisão mudou |
 
 ## Instalação manual
 
