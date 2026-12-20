@@ -29,7 +29,7 @@ Como funciona:
 
 O corretor só mexe em palavras que o dicionário não reconheceu. Ele nunca troca nomes de jogadores, palavras em
 inglês ou siglas em maiúsculas. Na dúvida, deixa a palavra como foi digitada.
-Medido com 2.000 erros de digitação aleatórios: cerca de **90% corrigidos certo, 3% errado**.
+Medido com 2.000 erros de digitação aleatórios, em 3 sementes: cerca de **91% corrigidos certo, 2–3% errado**.
 67 testes automáticos, 0,25 ms por linha.
 
 ### E o inglês sai com gramática

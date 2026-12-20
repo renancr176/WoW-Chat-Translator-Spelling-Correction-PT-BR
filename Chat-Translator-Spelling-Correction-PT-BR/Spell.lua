@@ -112,12 +112,12 @@ local function phonetic(D, w, Utf8)
       if wt > bestW then best, bestW = k, wt end
     end
   end
-  if best then return best end
+  if best then return best, 1 end
   if #w < 5 then return nil end
   for _, c in ipairs(first) do
     for _, c2 in ipairs(phoneticCandidates(c)) do
       local k = realKey(D, c2, Utf8)
-      if k and k ~= w and weight(D, k) >= 2 then return k end
+      if k and k ~= w and weight(D, k) >= 2 then return k, 2 end
     end
   end
   return nil
@@ -257,14 +257,15 @@ function Spell.Correct(w, D, Utf8)
   if type(w) ~= "string" or w == "" then return nil end
   local n = Utf8.Len(w)
   if n < 3 or n > 20 then return nil end
-  local c = phonetic(D, w, Utf8)
-  if c then return c, "fonetica" end
-  c = split(D, w, Utf8)
+  local p, round = phonetic(D, w, Utf8)
+  local e = n >= 4 and editDistance1(D, w, Utf8) or nil
+  -- as duas acharam palavras diferentes: ganha a de maior peso no dicionário (a digitação antes de uma troca
+  -- fonética que cai numa forma conjugada qualquer); a fonética de duas etapas só se a digitação não achou nada
+  if p and e and p ~= e and (round == 2 or weight(D, e) > weight(D, p)) then return e, "digitacao" end
+  if p then return p, "fonetica" end
+  local c = split(D, w, Utf8)
   if c then return c, "grudada" end
-  if n >= 4 then
-    c = editDistance1(D, w, Utf8)
-    if c then return c, "digitacao" end
-  end
+  if e then return e, "digitacao" end
   return nil
 end
 

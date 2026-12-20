@@ -2,7 +2,7 @@
 ## Title: Chat-Translator - Corretor PT-BR
 ## Notes: Corrige a ortografia e a gramática do português antes do Chat-Translator traduzir, e explica as siglas do jogo. /ctpt
 ## Notes-ptBR: Corrige a ortografia e a gramática do português antes do Chat-Translator traduzir, e explica as siglas do jogo. /ctpt
-## Version: 0.2.0
+## Version: 0.2.1
 ## Dependencies: ChatTranslator
 ## SavedVariables: ChatTranslatorSpellPTDB
 ## IconTexture: Interface\AddOns\Chat-Translator-Spelling-Correction-PT-BR\Media\logo
