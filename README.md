@@ -81,7 +81,7 @@ errada. A revisão usa as tabelas de gênero e plural do próprio pacote pt-BR:
 | they will invite you later | eles vão convite você mais tarde | eles vão convidar você mais tarde |
 | the tank died again | o o tank morreu de novo | o tank morreu de novo |
 
-Em 19.770 frases em inglês dos pacotes do Chat-Translator, a revisão mudou 278 traduções, todas conferidas. Em
+Em 19.770 frases em inglês dos pacotes do Chat-Translator, a revisão mudou 273 traduções, todas conferidas. Em
 7.879 frases em português correto do pacote, mudou só 1 ("covil do asa negra" → "covil da asa negra").
 
 ## Comandos
@@ -109,6 +109,8 @@ pacote quando ele é carregado.
 Testes fora do jogo (Python 3 + `pip install lupa`, que traz o LuaJIT, compatível com o Lua 5.1 do WoW):
 
 ```
+python tests/runlua.py tests/compat.lua  <pasta do ChatTranslator> .   # compatibilidade com a versão do Chat-Translator
+python tests/runlua.py tests/revisao.lua <pasta do ChatTranslator> . limpo|corpus   # varreduras da revisão en→pt
 python tests/runlua.py tests/test.lua   <pasta do ChatTranslator> <pasta deste projeto>
 python tests/runlua.py tests/stress.lua <pasta do ChatTranslator> <pasta deste projeto>
 python tests/runlua.py tests/stress.lua <pasta do ChatTranslator> <pasta deste projeto> sweep
@@ -120,3 +122,7 @@ Para acrescentar correções: `Data/Corrections.lua`. Siglas (en → pt): `Data/
 Palavras e expressões portuguesas (pt → en): `Data/Portugues.lua`. Regras de gramática: `Grammar.lua`.
 `python tests/runlua.py tests/corpus.lua <ChatTranslator> <projeto> [orig|x] [novo]` mostra a tradução de frases
 típicas para revisar.
+
+Para manter o projeto com o [Claude Code](https://claude.com/claude-code): o `CLAUDE.md` descreve a arquitetura e as
+regras, e `.claude/skills/` tem os passos para atualizar quando sair uma versão nova do Chat-Translator
+(`atualizar-chattranslator`), publicar uma versão (`nova-versao`) e ajustar regras (`ajustar-regras`).

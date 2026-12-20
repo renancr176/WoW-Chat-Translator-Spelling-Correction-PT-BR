@@ -7,7 +7,7 @@
   - agreement: "no guilda" → "na guilda", "dois espada" → "duas espadas", "os mobs estão intenso" → "intensos", "meu amigo estão" → "meus amigos estão"
   - word order: "esperando me" → "me esperando", "deveria não" → "não deveria"
   - "entrar nosso grupo" → "entrar no nosso grupo", "vão convite você" → "vão convidar você", "o o tank" → "o tank"
-- Checked on 19,770 English sentences (278 translations improved) and on 7,879 correct Portuguese sentences (1 change).
+- Checked on 19,770 English sentences (273 translations improved) and on 7,879 correct Portuguese sentences (1 change).
 - Commands: `/ctpt revisao` turns the review on/off; `/ctpt en <sentence>` shows the translation and what was changed.
 
 **Português**
@@ -15,7 +15,7 @@
   - concordância: "no guilda" → "na guilda", "dois espada" → "duas espadas", "os mobs estão intenso" → "intensos", "meu amigo estão" → "meus amigos estão"
   - ordem das palavras: "esperando me" → "me esperando", "deveria não" → "não deveria"
   - "entrar nosso grupo" → "entrar no nosso grupo", "vão convite você" → "vão convidar você", "o o tank" → "o tank"
-- Conferido em 19.770 frases em inglês (278 traduções melhoradas) e em 7.879 frases em português correto (1 mudança).
+- Conferido em 19.770 frases em inglês (273 traduções melhoradas) e em 7.879 frases em português correto (1 mudança).
 - Comandos: `/ctpt revisao` liga/desliga a revisão; `/ctpt en <frase>` mostra a tradução e o que foi mudado.
 
 ## 0.2.1
