@@ -13,7 +13,7 @@ Este complemento:
 - **Família.** Os três projetos ficam em pastas irmãs no Desktop e cada um tem o próprio CLAUDE.md:
   - `Chat-Translator-Spelling-Correction-PT-BR` (este)
   - `Chat-Translator-Spelling-Correction-ES`
-  - `Chat-Translator-Output-Grammar-Correction`, que corrige o inglês de saída e envolve por último. Por isso ele corrige o inglês final de pt→en.
+  - `Chat-Translator-Output-Grammar-Correction`, que corrige o inglês de saída e envolve por último. Por isso ele corrige o inglês final de pt→en. Desde a versão 0.3.0 ele também corrige a ortografia do inglês recebido **antes** de en→pt: a `Revisao.lua` deste projeto recebe a tradução do texto já corrigido.
 
 ## Regras que não se quebram
 
@@ -96,7 +96,7 @@ Para ver a mesma frase com e sem o corretor, use o modo `show`. Para comparar co
 ## Convenções
 
 - Comentários e mensagens ao jogador em português.
-- O README é em português (os outros dois projetos têm README em EN/PT/ES).
+- O README tem a seção principal em **English** e depois **Português**. O CurseForge exige inglês primeiro na descrição e no resumo: a página do projeto foi recusada uma vez por estar só em português. O `## Notes` do `.toc` é em inglês e o `## Notes-ptBR` em português.
 - Cada versão do `CHANGELOG.md` tem uma seção **English** e uma **Português**.
 - A versão segue semver e fica no `## Version` do `.toc`. O `dist/` e os zips ficam fora do git. A linha `## Interface` é a mesma do Chat-Translator.
 

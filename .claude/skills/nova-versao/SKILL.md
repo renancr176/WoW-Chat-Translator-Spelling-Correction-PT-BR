@@ -46,16 +46,16 @@ Coloque a seção nova **no topo**, logo abaixo de `# Changelog`, no mesmo forma
 
 ## 4. README.md
 
-O README deste projeto é **só em português**. Atualize:
+O README tem a seção principal em **English** e depois **Português**, e as duas precisam dizer a mesma coisa. O CurseForge recusa projetos sem inglês primeiro na descrição e no resumo. Atualize nas duas línguas:
 - a descrição e as tabelas de exemplo, se houver recurso novo;
-- os números ("91 testes automáticos", resultado do estresse, contagens da revisão);
+- os números (testes, resultado do estresse, contagens da revisão);
 - a tabela de comandos, se houver comando novo.
 
 ## 5. .toc
 
 - `## Version`: o número novo.
 - `## Interface`: igual à do `ChatTranslator.toc` da versão base (o `tests/compat.lua` avisa se divergir).
-- `## Notes`: se o complemento ganhou uma função nova, atualize `## Notes` e `## Notes-ptBR` (o mesmo texto em português).
+- `## Notes`: se o complemento ganhou uma função nova, atualize `## Notes` (inglês) e `## Notes-ptBR` (português).
 - Nunca acrescente `## Author`.
 
 ## 6. Zip

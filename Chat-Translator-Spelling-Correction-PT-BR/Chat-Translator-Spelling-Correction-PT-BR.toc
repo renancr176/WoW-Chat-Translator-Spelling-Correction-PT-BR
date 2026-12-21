@@ -1,6 +1,6 @@
 ## Interface: 11509, 16001, 20506, 50504, 120100, 120107
 ## Title: Chat-Translator - Corretor PT-BR
-## Notes: Corrige a ortografia e a gramática do português antes do Chat-Translator traduzir, revisa o português que chega do inglês e explica as siglas do jogo. /ctpt
+## Notes: Fixes Portuguese spelling and grammar before Chat-Translator translates, reviews the Portuguese translated from English, and explains game acronyms. /ctpt
 ## Notes-ptBR: Corrige a ortografia e a gramática do português antes do Chat-Translator traduzir, revisa o português que chega do inglês e explica as siglas do jogo. /ctpt
 ## Version: 0.3.0
 ## Dependencies: ChatTranslator
